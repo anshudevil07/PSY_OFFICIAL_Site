@@ -1,0 +1,152 @@
+/* projectsStyle.css */
+.project-section {
+    padding: 80px 40px;
+    background-color: white;
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The container now acts as an invisible wrapper for the two columns */
+.project-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Left Column: Slideshow */
+.project-slideshow {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.project-slide {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.6s ease-in-out;
+}
+.project-slide.active { opacity: 1; visibility: visible; }
+.slide-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.4); color: white;
+    border: none; width: 45px; height: 45px;
+    border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+    transition: background-color 0.3s ease; z-index: 10;
+}
+.slide-nav:hover { background-color: rgba(0,0,0,0.7); }
+.slide-nav.prev { left: 15px; }
+.slide-nav.next { right: 15px; }
+.slide-dots {
+    position: absolute; bottom: 20px; left: 50%;
+    transform: translateX(-50%); display: flex; gap: 10px; z-index: 10;
+}
+.dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background-color: rgba(255,255,255,0.5); cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.dot.active { background-color: white; border: 1px solid rgba(0,0,0,0.2); }
+
+/* Right Column: Content */
+.project-content h1 {
+    font-size: 2.8rem; font-weight: 700; color: #110e0e; margin-bottom: 10px;
+}
+.project-location {
+    font-size: 1.1rem; color: #555; margin-bottom: 25px;
+}
+.project-location i { margin-right: 8px; }
+.project-description p { font-size: 1.05rem; line-height: 1.8; color: #333; }
+
+/* Read More & Buttons Functionality */
+.more-content {
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin-top: 20px;
+    align-items: flex-start;
+    transition: flex-direction 0.3s ease-out;
+}
+
+.read-more-btn, .download-btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+.read-more-btn {
+    background-color: #f39c12;
+    color: white;
+}
+.download-btn {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+}
+.download-btn i { margin-left: 8px; }
+
+.read-more-btn i {
+    transition: transform 0.3s ease;
+}
+.read-more-btn.active i {
+    transform: rotate(180deg);
+}
+
+/* This rule applies when the content is expanded */
+.button-container.expanded {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+a.map:hover .project-location {
+    color: rgb(232, 105, 59);
+}
+
+/* Responsive & Dark Mode */
+@media (max-width: 992px) {
+    .project-container { 
+        grid-template-columns: 1fr; 
+        padding: 30px;
+    }
+    .project-section { 
+        padding: 40px 20px; 
+        align-items: flex-start; 
+    }
+}
+
+body.dark-mode .project-section {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode .project-content h1 { 
+    color: #f1f1f1; 
+}
+
+body.dark-mode .project-location { 
+    color: #bbb; 
+}
+
+body.dark-mode .project-description p { 
+    color: #ddd; 
+}
+
+body.dark-mode .project-slideshow {
+    border: 1px solid #333;
+}

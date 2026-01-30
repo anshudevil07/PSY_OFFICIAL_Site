@@ -1,0 +1,30 @@
+/* components/Slideshow.css */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 800px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  z-index: 0;
+}
+
+.slide-active {
+  opacity: 1;
+  z-index: 1;
+}
+/* Slideshow.css or add to your existing CSS */
+

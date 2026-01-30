@@ -1,0 +1,222 @@
+/* Blog-SinglePageStyle.css */
+
+/* --- Color & Font Variables --- */
+:root {
+    /* Light Mode (Default) */
+    --primary-blue: #0d47a1;
+    --accent-orange: #ff6f00;
+    --text-primary: #333;
+    --text-secondary: #000;
+    --bg-main: #dadde0;
+    --bg-content: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Dark Mode Overrides --- */
+body.dark-mode {
+    --primary-blue: #4dabf5;
+    --accent-orange: #ffa726;
+    --text-primary: #e0e0e0;
+    --text-secondary: #ffffff;
+    --bg-main: #121212;
+    --bg-content: #1e1e1e;
+    --border-color: #424242;
+    --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+/* --- Main Article Container --- */
+.blog-post-article {
+    padding: 60px 20px;
+    background-color: var(--bg-content);
+    margin: 40px auto;
+    max-width: 1200px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    overflow: hidden;
+}
+
+.blog-post-article .container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Post Header Styling --- */
+.post-header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 30px;
+}
+
+.post-header h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 15px;
+    color: var(--primary-blue);
+}
+
+.post-date {
+    font-size: 0.9rem;
+    color: #9e9e9e;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* --- Post Content Styling --- */
+.post-content {
+    overflow: auto;
+}
+
+/* Default styling for content elements (animation) */
+.post-content > p, 
+.post-content > ul, 
+.post-content > h2, 
+.post-content > h3, 
+.post-content > img,
+.post-content > div {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.post-content .is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.post-content p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.post-content h2, .post-content h3 {
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    clear: both;
+}
+
+.post-content h2 { font-size: 2rem; }
+.post-content h3 { font-size: 1.6rem; }
+
+.post-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.post-content ul li {
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.post-content ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--accent-orange);
+    font-weight: bold;
+}
+
+/* --- Image Layout --- */
+.post-content img {
+    max-width: 50%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px var(--shadow-color);
+    margin-bottom: 1.5rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.post-content img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+.post-content img:nth-of-type(odd) {
+    float: left;
+    margin-right: 2em;
+}
+
+.post-content img:nth-of-type(even) {
+    float: right;
+    margin-left: 2em;
+}
+
+/* Video styling */
+.post-content video {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px var(--shadow-color);
+    margin: 2rem auto;
+    display: block;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .blog-post-article {
+        margin: 20px 10px;
+        padding: 40px 15px;
+    }
+
+    .post-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .post-content img,
+    .post-content img:nth-of-type(odd),
+    .post-content img:nth-of-type(even) {
+        float: none;
+        display: block;
+        max-width: 100%;
+        margin: 2rem auto;
+    }
+}
+
+/* Dark Mode Specific */
+body.dark-mode .blog-post-article {
+    background-color: var(--bg-content);
+    color: var(--text-primary);
+}
+
+body.dark-mode .post-header h1,
+body.dark-mode .post-content h2,
+body.dark-mode .post-content h3 {
+    color: var(--accent-orange);
+}
+
+body.dark-mode .post-content ul li::before {
+    color: var(--accent-orange);
+}
+
+body.dark-mode .post-content p,
+body.dark-mode .post-content ul li {
+    color: var(--text-primary);
+}
+
+body.dark-mode .post-date {
+    color: #bdbdbd;
+}
+
+body.dark-mode .post-content img {
+    filter: brightness(1.05);
+}
+
+/* Smooth transitions */
+body,
+.blog-post-article,
+.post-content img,
+.settings-button {
+    transition: background-color 0.4s, color 0.4s, filter 0.4s;
+}

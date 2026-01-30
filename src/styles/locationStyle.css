@@ -1,0 +1,188 @@
+/* locationStyle.css - Styles for the Location page */
+
+/* Hero section for the Location page */
+.location-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    background-image: url('/images/bgpic4.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.location-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3));
+    z-index: 1;
+}
+
+.location-hero h1, .location-hero p {
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.location-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+/* Main Content Section */
+.location-section {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+}
+
+.location-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+}
+
+/* Left Side: Info Panel Styling */
+.info-panel {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+.info-panel:hover {
+    transform: translateY(-5px);
+}
+
+.info-panel h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.panel-subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: #0056b3;
+    margin-right: 20px;
+    margin-top: 5px;
+    width: 30px;
+    text-align: center;
+}
+
+.info-item div span {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.info-item div p {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.info-item a {
+    color: #b30000;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.info-item a:hover {
+    color: #ff003c;
+    text-decoration: underline;
+}
+
+.directions-button {
+    display: inline-block;
+    background-color: #f39c12;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.directions-button:hover {
+    background-color: #e67e22;
+    transform: translateY(-3px);
+}
+
+/* Right Side: Map Container Styling */
+.map-container {
+    flex: 1.5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    border: none;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .location-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .location-hero h1 {
+        font-size: 2.5rem;
+    }
+    .info-panel {
+        padding: 30px;
+    }
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .location-section {
+    background-color: #1e1e1e;
+}
+body.dark-mode .info-panel {
+    background-color: #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+body.dark-mode .info-panel h2,
+body.dark-mode .info-item div span {
+    color: #f5f5f5;
+}
+body.dark-mode .panel-subtitle,
+body.dark-mode .info-item div p {
+    color: #ccc;
+}
+body.dark-mode .info-item a {
+    color: #ffa726;
+}
+body.dark-mode .info-item a:hover {
+    color: #ffcc80;
+}
